@@ -1,0 +1,597 @@
+Analysis & Synthesis report for DE1_SoC
+Wed Oct 22 16:20:57 2025
+Quartus Prime Version 17.0.0 Build 595 04/25/2017 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. General Register Statistics
+  9. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 10. Port Connectivity Checks: "alu_control:createAlu[1].eachAlu|mux8x1:mux8"
+ 11. Post-Synthesis Netlist Statistics for Top Partition
+ 12. Elapsed Time Per Partition
+ 13. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2017  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel MegaCore Function License Agreement, or other 
+applicable license agreement, including, without limitation, 
+that your use is for the sole purpose of programming logic 
+devices manufactured by Intel and sold by Intel or its 
+authorized distributors.  Please refer to the applicable 
+agreement for further details.
+
+
+
++-------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                  ;
++---------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Wed Oct 22 16:20:57 2025       ;
+; Quartus Prime Version           ; 17.0.0 Build 595 04/25/2017 SJ Lite Edition ;
+; Revision Name                   ; DE1_SoC                                     ;
+; Top-level Entity Name           ; alu                                         ;
+; Family                          ; Cyclone V                                   ;
+; Logic utilization (in ALMs)     ; N/A                                         ;
+; Total registers                 ; 0                                           ;
+; Total pins                      ; 199                                         ;
+; Total virtual pins              ; 0                                           ;
+; Total block memory bits         ; 0                                           ;
+; Total DSP Blocks                ; 0                                           ;
+; Total HSSI RX PCSs              ; 0                                           ;
+; Total HSSI PMA RX Deserializers ; 0                                           ;
+; Total HSSI TX PCSs              ; 0                                           ;
+; Total HSSI PMA TX Serializers   ; 0                                           ;
+; Total PLLs                      ; 0                                           ;
+; Total DLLs                      ; 0                                           ;
++---------------------------------+---------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CGXFC7C7F23C8     ;                    ;
+; Top-level entity name                                                           ; alu                ; DE1_SoC            ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation      ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; OpenCore Plus hardware evaluation                                               ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; PowerPlay Power Optimization During Synthesis                                   ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 6           ;
+; Maximum allowed            ; 6           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                         ;
++----------------------------------+-----------------+------------------------------+----------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path     ; Library ;
++----------------------------------+-----------------+------------------------------+----------------------------------+---------+
+; alu.sv                           ; yes             ; User SystemVerilog HDL File  ; U:/EE469Labs/Lab2/alu.sv         ;         ;
+; mux2x1.sv                        ; yes             ; User SystemVerilog HDL File  ; U:/EE469Labs/Lab2/mux2x1.sv      ;         ;
+; mux8x1.sv                        ; yes             ; User SystemVerilog HDL File  ; U:/EE469Labs/Lab2/mux8x1.sv      ;         ;
+; mux4x1.sv                        ; yes             ; User SystemVerilog HDL File  ; U:/EE469Labs/Lab2/mux4x1.sv      ;         ;
+; fullAdder.sv                     ; yes             ; User SystemVerilog HDL File  ; U:/EE469Labs/Lab2/fullAdder.sv   ;         ;
+; zeroFlag.sv                      ; yes             ; User SystemVerilog HDL File  ; U:/EE469Labs/Lab2/zeroFlag.sv    ;         ;
+; nor16x1.sv                       ; yes             ; User SystemVerilog HDL File  ; U:/EE469Labs/Lab2/nor16x1.sv     ;         ;
+; alu_control.sv                   ; yes             ; User SystemVerilog HDL File  ; U:/EE469Labs/Lab2/alu_control.sv ;         ;
++----------------------------------+-----------------+------------------------------+----------------------------------+---------+
+
+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimate of Logic utilization (ALMs needed) ; 132            ;
+;                                             ;                ;
+; Combinational ALUT usage for logic          ; 180            ;
+;     -- 7 input functions                    ; 0              ;
+;     -- 6 input functions                    ; 84             ;
+;     -- 5 input functions                    ; 26             ;
+;     -- 4 input functions                    ; 14             ;
+;     -- <=3 input functions                  ; 56             ;
+;                                             ;                ;
+; Dedicated logic registers                   ; 0              ;
+;                                             ;                ;
+; I/O pins                                    ; 199            ;
+;                                             ;                ;
+; Total DSP Blocks                            ; 0              ;
+;                                             ;                ;
+; Maximum fan-out node                        ; cntrl[1]~input ;
+; Maximum fan-out                             ; 63             ;
+; Total fan-out                               ; 1084           ;
+; Average fan-out                             ; 1.88           ;
++---------------------------------------------+----------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                  ;
++----------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------+-------------+--------------+
+; Compilation Hierarchy Node             ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                   ; Entity Name ; Library Name ;
++----------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------+-------------+--------------+
+; |alu                                   ; 180 (0)             ; 0 (0)                     ; 0                 ; 0          ; 199  ; 0            ; |alu                                                                  ; alu         ; work         ;
+;    |alu_control:createAlu[10].eachAlu| ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[10].eachAlu                                ; alu_control ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[10].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[10].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[11].eachAlu| ; 6 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[11].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[11].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[11].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[11].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[12].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[12].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[12].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[12].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[12].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[13].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[13].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[13].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[13].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[13].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[14].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[14].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[14].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[14].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[14].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[15].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[15].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[15].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[15].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[15].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[16].eachAlu| ; 5 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[16].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[16].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[16].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[16].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[17].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[17].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[17].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[17].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[17].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[18].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[18].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[18].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[18].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[18].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[19].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[19].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[19].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[19].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[19].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[1].eachAlu|  ; 2 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[1].eachAlu                                 ; alu_control ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[1].eachAlu|mux8x1:mux8                     ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[1].eachAlu|mux8x1:mux8|mux2x1:combine_mux  ; mux2x1      ; work         ;
+;    |alu_control:createAlu[20].eachAlu| ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[20].eachAlu                                ; alu_control ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[20].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[20].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[21].eachAlu| ; 6 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[21].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[21].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[21].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[21].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[22].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[22].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[22].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[22].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[22].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[23].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[23].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[23].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[23].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[23].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[24].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[24].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[24].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[24].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[24].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[25].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[25].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[25].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[25].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[25].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[26].eachAlu| ; 5 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[26].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[26].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[26].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[26].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[27].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[27].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[27].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[27].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[27].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[28].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[28].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[28].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[28].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[28].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[29].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[29].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[29].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[29].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[29].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[2].eachAlu|  ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[2].eachAlu                                 ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[2].eachAlu|fullAdder:addValues             ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[2].eachAlu|mux8x1:mux8                     ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[2].eachAlu|mux8x1:mux8|mux2x1:combine_mux  ; mux2x1      ; work         ;
+;    |alu_control:createAlu[30].eachAlu| ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[30].eachAlu                                ; alu_control ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[30].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[30].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[31].eachAlu| ; 6 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[31].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[31].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[31].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[31].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[32].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[32].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[32].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[32].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[32].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[33].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[33].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[33].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[33].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[33].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[34].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[34].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[34].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[34].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[34].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[35].eachAlu| ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[35].eachAlu                                ; alu_control ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[35].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[35].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[36].eachAlu| ; 6 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[36].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[36].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[36].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[36].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[37].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[37].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[37].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[37].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[37].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[38].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[38].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[38].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[38].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[38].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[39].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[39].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[39].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[39].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[39].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[3].eachAlu|  ; 3 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[3].eachAlu                                 ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[3].eachAlu|fullAdder:addValues             ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[3].eachAlu|mux8x1:mux8                     ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[3].eachAlu|mux8x1:mux8|mux2x1:combine_mux  ; mux2x1      ; work         ;
+;    |alu_control:createAlu[40].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[40].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[40].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[40].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[40].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[41].eachAlu| ; 5 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[41].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[41].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[41].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[41].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[42].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[42].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[42].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[42].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[42].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[43].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[43].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[43].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[43].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[43].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[44].eachAlu| ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[44].eachAlu                                ; alu_control ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[44].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[44].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[45].eachAlu| ; 4 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[45].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[45].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[45].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[45].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[46].eachAlu| ; 4 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[46].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[46].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[46].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[46].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[47].eachAlu| ; 3 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[47].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[47].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[47].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[47].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[48].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[48].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[48].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[48].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[48].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[49].eachAlu| ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[49].eachAlu                                ; alu_control ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[49].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[49].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[4].eachAlu|  ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[4].eachAlu                                 ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[4].eachAlu|fullAdder:addValues             ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[4].eachAlu|mux8x1:mux8                     ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[4].eachAlu|mux8x1:mux8|mux2x1:combine_mux  ; mux2x1      ; work         ;
+;    |alu_control:createAlu[50].eachAlu| ; 4 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[50].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[50].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[50].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[50].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[51].eachAlu| ; 4 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[51].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[51].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[51].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[51].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[52].eachAlu| ; 3 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[52].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[52].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[52].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[52].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[53].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[53].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[53].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[53].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[53].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[54].eachAlu| ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[54].eachAlu                                ; alu_control ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[54].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[54].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[55].eachAlu| ; 4 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[55].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[55].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[55].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[55].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[56].eachAlu| ; 4 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[56].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[56].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[56].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[56].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[57].eachAlu| ; 3 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[57].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[57].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[57].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[57].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[58].eachAlu| ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[58].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[58].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[58].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[58].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[59].eachAlu| ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[59].eachAlu                                ; alu_control ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[59].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[59].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[5].eachAlu|  ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[5].eachAlu                                 ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[5].eachAlu|fullAdder:addValues             ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[5].eachAlu|mux8x1:mux8                     ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[5].eachAlu|mux8x1:mux8|mux2x1:combine_mux  ; mux2x1      ; work         ;
+;    |alu_control:createAlu[60].eachAlu| ; 4 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[60].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[60].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[60].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[60].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[61].eachAlu| ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[61].eachAlu                                ; alu_control ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[61].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[61].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[62].eachAlu| ; 4 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[62].eachAlu                                ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[62].eachAlu|fullAdder:addValues            ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[62].eachAlu|mux8x1:mux8                    ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[62].eachAlu|mux8x1:mux8|mux2x1:combine_mux ; mux2x1      ; work         ;
+;    |alu_control:createAlu[6].eachAlu|  ; 5 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[6].eachAlu                                 ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[6].eachAlu|fullAdder:addValues             ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[6].eachAlu|mux8x1:mux8                     ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[6].eachAlu|mux8x1:mux8|mux2x1:combine_mux  ; mux2x1      ; work         ;
+;    |alu_control:createAlu[7].eachAlu|  ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[7].eachAlu                                 ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[7].eachAlu|fullAdder:addValues             ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[7].eachAlu|mux8x1:mux8                     ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[7].eachAlu|mux8x1:mux8|mux2x1:combine_mux  ; mux2x1      ; work         ;
+;    |alu_control:createAlu[8].eachAlu|  ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[8].eachAlu                                 ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[8].eachAlu|fullAdder:addValues             ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[8].eachAlu|mux8x1:mux8                     ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[8].eachAlu|mux8x1:mux8|mux2x1:combine_mux  ; mux2x1      ; work         ;
+;    |alu_control:createAlu[9].eachAlu|  ; 2 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[9].eachAlu                                 ; alu_control ; work         ;
+;       |fullAdder:addValues|            ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[9].eachAlu|fullAdder:addValues             ; fullAdder   ; work         ;
+;       |mux8x1:mux8|                    ; 1 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[9].eachAlu|mux8x1:mux8                     ; mux8x1      ; work         ;
+;          |mux2x1:combine_mux|          ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|alu_control:createAlu[9].eachAlu|mux8x1:mux8|mux2x1:combine_mux  ; mux2x1      ; work         ;
+;    |zeroFlag:z1|                       ; 17 (17)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu|zeroFlag:z1                                                      ; zeroFlag    ; work         ;
++----------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------+-------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 0     ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------+
+; 5:1                ; 62 bits   ; 186 LEs       ; 186 LEs              ; 0 LEs                  ; No         ; |alu|alu_control:createAlu[1].eachAlu|mux8x1:mux8|mux2x1:combine_mux|out ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------+
+; Port Connectivity Checks: "alu_control:createAlu[1].eachAlu|mux8x1:mux8" ;
++-------+-------+----------+-----------------------------------------------+
+; Port  ; Type  ; Severity ; Details                                       ;
++-------+-------+----------+-----------------------------------------------+
+; in[7] ; Input ; Info     ; Stuck at GND                                  ;
+; in[1] ; Input ; Info     ; Stuck at GND                                  ;
++-------+-------+----------+-----------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_lcell_comb     ; 181                         ;
+;     normal            ; 181                         ;
+;         0 data inputs ; 1                           ;
+;         2 data inputs ; 37                          ;
+;         3 data inputs ; 19                          ;
+;         4 data inputs ; 14                          ;
+;         5 data inputs ; 26                          ;
+;         6 data inputs ; 84                          ;
+; boundary_port         ; 199                         ;
+;                       ;                             ;
+; Max LUT depth         ; 26.00                       ;
+; Average LUT depth     ; 18.29                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 17.0.0 Build 595 04/25/2017 SJ Lite Edition
+    Info: Processing started: Wed Oct 22 16:20:40 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off DE1_SoC -c DE1_SoC
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file alustim.sv
+    Info (12023): Found entity 1: alustim File: U:/EE469Labs/Lab2/alustim.sv Line: 20
+Info (12021): Found 1 design units, including 1 entities, in source file alu.sv
+    Info (12023): Found entity 1: alu File: U:/EE469Labs/Lab2/alu.sv Line: 3
+Info (12021): Found 2 design units, including 2 entities, in source file mux2x1.sv
+    Info (12023): Found entity 1: mux2x1 File: U:/EE469Labs/Lab2/mux2x1.sv Line: 3
+    Info (12023): Found entity 2: mux2x1_testbench File: U:/EE469Labs/Lab2/mux2x1.sv Line: 19
+Info (12021): Found 2 design units, including 2 entities, in source file mux8x1.sv
+    Info (12023): Found entity 1: mux8x1 File: U:/EE469Labs/Lab2/mux8x1.sv Line: 3
+    Info (12023): Found entity 2: mux8x1_testbench File: U:/EE469Labs/Lab2/mux8x1.sv Line: 17
+Info (12021): Found 2 design units, including 2 entities, in source file mux4x1.sv
+    Info (12023): Found entity 1: mux4x1 File: U:/EE469Labs/Lab2/mux4x1.sv Line: 3
+    Info (12023): Found entity 2: mux4x1_testbench File: U:/EE469Labs/Lab2/mux4x1.sv Line: 18
+Info (12021): Found 2 design units, including 2 entities, in source file fulladder.sv
+    Info (12023): Found entity 1: fullAdder File: U:/EE469Labs/Lab2/fullAdder.sv Line: 3
+    Info (12023): Found entity 2: fullAdder_testbench File: U:/EE469Labs/Lab2/fullAdder.sv Line: 18
+Info (12021): Found 2 design units, including 2 entities, in source file zeroflag.sv
+    Info (12023): Found entity 1: zeroFlag File: U:/EE469Labs/Lab2/zeroFlag.sv Line: 4
+    Info (12023): Found entity 2: zeroFlag_testbench File: U:/EE469Labs/Lab2/zeroFlag.sv Line: 18
+Info (12021): Found 2 design units, including 2 entities, in source file nor16x1.sv
+    Info (12023): Found entity 1: nor16x1 File: U:/EE469Labs/Lab2/nor16x1.sv Line: 3
+    Info (12023): Found entity 2: nor16x1_testbench File: U:/EE469Labs/Lab2/nor16x1.sv Line: 13
+Info (12021): Found 2 design units, including 2 entities, in source file alu_control.sv
+    Info (12023): Found entity 1: alu_control File: U:/EE469Labs/Lab2/alu_control.sv Line: 3
+    Info (12023): Found entity 2: alu_control_testbench File: U:/EE469Labs/Lab2/alu_control.sv Line: 22
+Warning (10236): Verilog HDL Implicit Net warning at alu.sv(14): created implicit net for "CountValues" File: U:/EE469Labs/Lab2/alu.sv Line: 14
+Critical Warning (10846): Verilog HDL Instantiation warning at mux4x1.sv(24): instance has no name File: U:/EE469Labs/Lab2/mux4x1.sv Line: 24
+Info (12127): Elaborating entity "alu" for the top level hierarchy
+Warning (10036): Verilog HDL or VHDL warning at alu.sv(14): object "CountValues" assigned a value but never read File: U:/EE469Labs/Lab2/alu.sv Line: 14
+Warning (10230): Verilog HDL assignment warning at alu.sv(14): truncated value with size 64 to match size of target (1) File: U:/EE469Labs/Lab2/alu.sv Line: 14
+Warning (10030): Net "CoutValues[64]" at alu.sv(12) has no driver or initial value, using a default initial value '0' File: U:/EE469Labs/Lab2/alu.sv Line: 12
+Info (12128): Elaborating entity "alu_control" for hierarchy "alu_control:createAlu[1].eachAlu" File: U:/EE469Labs/Lab2/alu.sv Line: 20
+Info (12128): Elaborating entity "fullAdder" for hierarchy "alu_control:createAlu[1].eachAlu|fullAdder:addValues" File: U:/EE469Labs/Lab2/alu_control.sv Line: 14
+Info (12128): Elaborating entity "mux8x1" for hierarchy "alu_control:createAlu[1].eachAlu|mux8x1:mux8" File: U:/EE469Labs/Lab2/alu_control.sv Line: 18
+Info (12128): Elaborating entity "mux4x1" for hierarchy "alu_control:createAlu[1].eachAlu|mux8x1:mux8|mux4x1:muxA_D" File: U:/EE469Labs/Lab2/mux8x1.sv Line: 11
+Info (12128): Elaborating entity "mux2x1" for hierarchy "alu_control:createAlu[1].eachAlu|mux8x1:mux8|mux4x1:muxA_D|mux2x1:muxA_B" File: U:/EE469Labs/Lab2/mux4x1.sv Line: 12
+Info (12128): Elaborating entity "zeroFlag" for hierarchy "zeroFlag:z1" File: U:/EE469Labs/Lab2/alu.sv Line: 25
+Info (12128): Elaborating entity "nor16x1" for hierarchy "zeroFlag:z1|nor16x1:nor1" File: U:/EE469Labs/Lab2/zeroFlag.sv Line: 10
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "result[0]" is stuck at GND File: U:/EE469Labs/Lab2/alu.sv Line: 6
+    Warning (13410): Pin "result[63]" is stuck at GND File: U:/EE469Labs/Lab2/alu.sv Line: 6
+    Warning (13410): Pin "negative" is stuck at GND File: U:/EE469Labs/Lab2/alu.sv Line: 7
+    Warning (13410): Pin "carry_out" is stuck at GND File: U:/EE469Labs/Lab2/alu.sv Line: 7
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 4 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "A[0]" File: U:/EE469Labs/Lab2/alu.sv Line: 4
+    Warning (15610): No output dependent on input pin "A[63]" File: U:/EE469Labs/Lab2/alu.sv Line: 4
+    Warning (15610): No output dependent on input pin "B[0]" File: U:/EE469Labs/Lab2/alu.sv Line: 4
+    Warning (15610): No output dependent on input pin "B[63]" File: U:/EE469Labs/Lab2/alu.sv Line: 4
+Info (21057): Implemented 379 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 131 input pins
+    Info (21059): Implemented 68 output pins
+    Info (21061): Implemented 180 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 16 warnings
+    Info: Peak virtual memory: 4839 megabytes
+    Info: Processing ended: Wed Oct 22 16:20:57 2025
+    Info: Elapsed time: 00:00:17
+    Info: Total CPU time (on all processors): 00:00:28
+
+

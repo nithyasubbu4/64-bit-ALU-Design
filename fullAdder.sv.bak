@@ -1,0 +1,15 @@
+`timescale 1ns/10ps
+
+module fullAdder (Cin, A, B, Sum, Cout);
+	input logic A, B, Cin;
+	output logic Sum, Cout;
+	
+	logic xr;
+	logic andAB;
+	logic andC
+	
+	xor #20 (xr, A, B);
+	xor #20 (sum, xr, Cin); //A xor B xor C = sum
+	and #20 (andAB, A, B);
+	and #20 (andC, xr, Cin); 
+	or #20 (Cout ,andC, andAB); // Cin(A xor B) + AB = Cin

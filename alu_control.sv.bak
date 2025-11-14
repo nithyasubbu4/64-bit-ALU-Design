@@ -1,0 +1,23 @@
+module alu_control (a, b, Cin, sel, Cout, out);
+	input logic a, b, Cin
+	input logic [2:0] sel;
+	output logic Cout, out;
+	
+	logic addValue, andValue, orValue, xorValue, justB;
+	logic notB, signIndB;
+	
+	and #10 (value[0], a, b);
+	or #10 (value[1], a, b);
+	xor #10 (value[2], a, b);
+	not #10 (notB, b);
+	
+	fullAdder addValues (.Cin(Cin), .A(a), .B(signIndB), .Sum(addValue), .Cout);
+	
+	mux2x1 mux1 (.inA(b), .inB(notB), .out(signIndB), .s0(sel[0]));
+	
+	//twosCompliment 
+	
+	
+
+
+	

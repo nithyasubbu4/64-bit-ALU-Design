@@ -1,0 +1,39 @@
+`timescale 1ns/1ps
+
+module nor16x1(in, out);
+	input logic [15:0] in;
+	output logic out;
+
+   nor #10 (out, in[0], in[1], in[2], in[3], 
+				in[4], in[5], in[6], in[7], 
+				in[8], in[9], in[10], in[11], 
+				in[12], in[13], in[14], in[15]);
+endmodule
+
+module nor16x1_testbench()
+	
+    logic [15:0] in;
+    logic out;
+
+    nor16x1 dut (.in(in), .out(out));
+
+    initial begin
+
+        //out = 1
+        in = 16'b0000_0000_0000_0000; #20;
+
+        //out = 0
+        in = 16'b0000_0000_0000_0001; #20;
+
+        //out = 0
+        in = 16'b1000_0000_0000_0001; #20;
+
+        //out = 0
+        in = 16'b1111_1111_1111_1111; #20;
+
+        //out = 0
+        in = 16'b1010_1010_1010_1010; #20;
+
+        $stop;
+    end
+endmodule
